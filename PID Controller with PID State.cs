@@ -1,3 +1,4 @@
+        // Create function for PID control
         double getPIDSignal(
             double setpoint, 
             double currentValue, 
@@ -26,7 +27,7 @@
 
             // Derivative term
             double signalD = 0;
-            double errorRate = (state.lastError - currentError)/dt;
+            double errorRate = (currentError - state.lastError) /dt;
             signalD = kD * errorRate;
             // Update the state's lastError
             state.lastError = currentError;
