@@ -1,4 +1,3 @@
-        // Create function for PID control
         double getPIDSignal(
             double setpoint, 
             double currentValue, 
@@ -6,8 +5,6 @@
             PIDState state,
             double kI=0, 
             double kD=0, 
-            double cumulativeError=0, 
-            double lastError=0, 
             double integralGate=100
             )
         {
@@ -25,11 +22,11 @@
             // Add the current error*dt to the cumulative value
             state.cumulativeError += currentError * dt;
             state.cumulativeError = MathHelper.Clamp(state.cumulativeError, -integralGate, integralGate);
-            signalI = kI * cumulativeError;
+            signalI = kI * state.cumulativeError;
 
             // Derivative term
             double signalD = 0;
-            double errorRate = (lastError - currentError)/dt;
+            double errorRate = (state.lastError - currentError)/dt;
             signalD = kD * errorRate;
             // Update the state's lastError
             state.lastError = currentError;
