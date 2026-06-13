@@ -9,7 +9,7 @@
             )
         {
             // Current error
-            double currentError = setpoint - currentValue;
+            double currentError = currentValue - setpoint;
 
             // Proportional term
             double signalP = currentError * kP;
